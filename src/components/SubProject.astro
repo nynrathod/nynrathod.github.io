@@ -1,0 +1,49 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import ProjectIcon from './ProjectIcon.astro';
+import type { SubProject as SubProjectData } from '../data/profile';
+
+interface Props {
+  sub: SubProjectData;
+  /** The last sub-project does not draw the trailing vertical connector. */
+  isLast?: boolean;
+}
+
+const { sub, isLast = false } = Astro.props;
+const links = sub.links ?? [];
+
+/*
+ * Tree connector, exactly as the source design:
+ * - every sub draws an elbow (::before): 28px tall, 16px wide, 1px left+bottom
+ *   borders #CFCFCB, 6px bottom-left radius;
+ * - every sub except the last continues the vertical line downwards (::after).
+ */
+const trailingLine = !isLast
+  ? 'after:absolute after:left-1 after:top-7 after:bottom-0 after:border-l after:border-tree'
+  : '';
+---
+
+<div
+  class:list={[
+    'relative py-1.5 pl-8',
+    'before:absolute before:left-1 before:top-0 before:h-7 before:w-4 before:rounded-bl-md before:border-l before:border-b before:border-tree before:content-[""]',
+    trailingLine,
+  ]}
+>
+  <div class="flex flex-wrap items-center justify-between gap-x-6">
+    <h4 class="flex items-center gap-2 text-h4 font-medium">
+      {sub.icon && <ProjectIcon name={sub.name} icon={sub.icon} size="sm" />}
+      {sub.name}
+    </h4>
+    {
+      links.length > 0 && (
+        <div class="flex flex-wrap gap-5 text-sm2 font-medium">
+          {links.map((link) => (
+            <ExternalLink href={link.href} label={link.label} ariaLabel={link.ariaLabel} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {sub.description && <p class="text-sm2 text-muted">{sub.description}</p>}
+</div>

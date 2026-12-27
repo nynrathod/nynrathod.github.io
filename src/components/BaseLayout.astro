@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = profile.name, description = profile.bio } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FCFCFB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Marks JS availability before first paint: reveal styles only apply with JS on. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="min-h-screen bg-paper font-sans text-body text-ink antialiased">
+    <slot />
+
+    <script>
+      // Subtle staggered scroll-reveal (opacity + small translateY).
+      // Disabled under prefers-reduced-motion; without JS the `js` class is
+      // never added, so all content stays fully visible.
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        for (const el of targets) el.classList.add('is-visible');
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            let batchIndex = 0;
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const el = entry.target as HTMLElement;
+              el.style.transitionDelay = `${Math.min(batchIndex * 70, 350)}ms`;
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+              batchIndex += 1;
+            }
+          },
+          { threshold: 0.05, rootMargin: '0px 0px -36px 0px' },
+        );
+        for (const el of targets) observer.observe(el);
+      }
+    </script>
+  </body>
+</html>

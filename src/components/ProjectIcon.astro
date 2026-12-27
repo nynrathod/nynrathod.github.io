@@ -1,0 +1,24 @@
+---
+import type { ProjectIcon as ProjectIconType } from '../data/profile';
+
+interface Props {
+  name: string;
+  icon: ProjectIconType;
+  /** "md" for project titles, "sm" for sub-projects and More items. */
+  size?: 'sm' | 'md';
+}
+
+const { name, icon, size = 'md' } = Astro.props;
+const px = size === 'sm' ? 20 : 24;
+const cls = size === 'sm' ? 'h-5 w-5' : 'h-6 w-6';
+---
+
+<img
+  src={icon.src}
+  alt={icon.alt ?? `${name} icon`}
+  class={cls}
+  width={px}
+  height={px}
+  loading="lazy"
+  decoding="async"
+/>

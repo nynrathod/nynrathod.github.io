@@ -1,0 +1,31 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  /** Optional accessible name; falls back to the visible label. */
+  ariaLabel?: string;
+  /** Render the trailing ↗ arrow (header nav links omit it). */
+  arrow?: boolean;
+}
+
+const { href, label, ariaLabel, arrow = true } = Astro.props;
+---
+
+<a {href} aria-label={ariaLabel} class="link inline-block py-3">
+  <span class="link-inner">
+    {label}
+    {
+      arrow && (
+        <svg class="arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path
+            d="M3 9 9 3M4.2 3H9v4.8"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      )
+    }
+  </span>
+</a>

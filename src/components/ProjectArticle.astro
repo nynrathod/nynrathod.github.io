@@ -1,0 +1,38 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import ProjectIcon from './ProjectIcon.astro';
+import SubProject from './SubProject.astro';
+import type { Project } from '../data/profile';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const links = project.links ?? [];
+const subs = project.subprojects ?? [];
+---
+
+<article data-reveal>
+  <div class="flex flex-wrap items-center justify-between gap-x-6">
+    <h3 class="flex items-center gap-2.5 text-h3 font-semibold">
+      {project.icon && <ProjectIcon name={project.name} icon={project.icon} size="md" />}
+      {project.name}
+    </h3>
+    {
+      links.length > 0 && (
+        <div class="flex flex-wrap gap-5 text-sm2 font-medium">
+          {links.map((link) => (
+            <ExternalLink href={link.href} label={link.label} ariaLabel={link.ariaLabel} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {project.description && <p class="pb-3 text-muted">{project.description}</p>}
+  {
+    subs.map((sub, index) => (
+      <SubProject sub={sub} isLast={index === subs.length - 1} />
+    ))
+  }
+</article>

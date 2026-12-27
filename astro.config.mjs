@@ -1,18 +1,23 @@
-import { defineConfig } from "astro/config";
-import icon from "astro-icon";
-import tailwindcss from "@tailwindcss/vite";
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
+// https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-	site: "https://nynrathod.github.io", // Your GitHub Pages URL
-	// base: "/nynrathod.github.io/", // Repository name as base path for GitHub Pages
-	integrations: [
-		icon({
-			include: {
-				fa: ["*"], // Include all icons from Font Awesome
-			},
-		}),
-	],
-	vite: {
-		plugins: [tailwindcss()],
-	},
+  // Single-page site served on the sandbox preview port.
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+  },
+  preview: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+  },
+  // Keep the page pristine (also for pixel-perfect screenshots).
+  devToolbar: { enabled: false },
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

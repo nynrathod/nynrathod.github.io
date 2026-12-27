@@ -1,1 +1,135 @@
-@import "tailwindcss";
+/*
+ * Global styles — Tailwind CSS v4 (CSS-first configuration).
+ * All design tokens are taken verbatim from the source design (Main.dc.html):
+ * bg #FCFCFB · ink #16181D · muted #5B616E · link #2449D8 · borders #E6E6E3 ·
+ * tree connectors #CFCFCB · 680px text column · 80/24px page padding · 56px section gap.
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* Palette */
+  --color-paper: #fcfcfb; /* page background */
+  --color-ink: #16181d; /* primary text */
+  --color-muted: #5b616e; /* secondary text */
+  --color-link: #2449d8; /* brand blue */
+  --color-line: #e6e6e3; /* hairline borders */
+  --color-tree: #cfcfcb; /* sub-project tree connectors */
+
+  /* Typography — self-hosted variable fonts via @fontsource-variable */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Sizes — the source page keeps line-height 1.65 everywhere */
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.65;
+  --text-h1: 1.875rem; /* 30px */
+  --text-h1--line-height: 1.65;
+  --text-h3: 1.25rem; /* 20px */
+  --text-h3--line-height: 1.65;
+  --text-h4: 1rem; /* 16px */
+  --text-h4--line-height: 1.65;
+  --text-sm2: 0.875rem; /* 14px */
+  --text-sm2--line-height: 1.65;
+  --text-label: 0.75rem; /* 12px */
+  --text-label--line-height: 1.65;
+  --text-footer: 0.8125rem; /* 13px */
+  --text-footer--line-height: 1.65;
+}
+
+@layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-link) 16%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* Blue link easing to ink on hover (mirrors the source hover behaviour) */
+  .link {
+    color: var(--color-link);
+    transition: color 200ms ease;
+  }
+
+  .link:hover {
+    color: var(--color-ink);
+  }
+
+  /* Animated underline — scales in from the left over ~250ms */
+  .link-inner {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-inner::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 250ms ease;
+  }
+
+  .link:hover .link-inner::after,
+  .link:focus-visible .link-inner::after {
+    transform: scaleX(1);
+  }
+
+  /* ↗ arrow that nudges up-right on hover */
+  .arrow {
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.25em;
+    transition: transform 200ms ease;
+  }
+
+  .link:hover .arrow,
+  .link:focus-visible .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /*
+   * Subtle staggered scroll-reveal. Styles only apply once JS has added the
+   * `js` class to <html>, so content is always fully visible without JS.
+   */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Respect reduced-motion everywhere */
+  @media (prefers-reduced-motion: reduce) {
+    .link,
+    .link-inner::after,
+    .arrow {
+      transition: none;
+    }
+
+    html.js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}

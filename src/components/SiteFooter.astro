@@ -1,0 +1,10 @@
+---
+import { profile } from '../data/profile';
+
+// Year resolved at build time (matches the source's static "© 2026").
+const year = new Date().getFullYear();
+---
+
+<footer class="pt-4 text-footer text-muted border-t border-line" data-reveal>
+  © {year} {profile.name}
+</footer>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string;
+  /** Optional id for aria-labelledby wiring. */
+  id?: string;
+  /** Opt into the staggered scroll reveal. */
+  reveal?: boolean;
+}
+
+const { text, id, reveal = false } = Astro.props;
+---
+
+<h2
+  id={id}
+  class="pb-3 font-mono text-label font-normal tracking-[0.08em] uppercase text-muted border-b border-line"
+  data-reveal={reveal || undefined}
+>
+  {text}
+</h2>

@@ -1,0 +1,31 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import ProjectIcon from './ProjectIcon.astro';
+import type { MoreItem } from '../data/profile';
+
+interface Props {
+  item: MoreItem;
+}
+
+const { item } = Astro.props;
+const links = item.links ?? [];
+---
+
+<div data-reveal>
+  <div class="flex flex-wrap items-center justify-between gap-x-6">
+    <h3 class="flex items-center gap-2 text-h4 font-medium">
+      {item.icon && <ProjectIcon name={item.name} icon={item.icon} size="sm" />}
+      {item.name}
+    </h3>
+    {
+      links.length > 0 && (
+        <div class="flex flex-wrap gap-5 text-sm2 font-medium">
+          {links.map((link) => (
+            <ExternalLink href={link.href} label={link.label} ariaLabel={link.ariaLabel} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {item.description && <p class="text-sm2 text-muted">{item.description}</p>}
+</div>
