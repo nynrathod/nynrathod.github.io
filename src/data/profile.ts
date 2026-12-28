@@ -61,18 +61,22 @@ export interface Profile {
 
 export const profile: Profile = {
 	name: "Nayan Rathod",
-	bio: "Software engineer and systems architect. I build compilers, backends and private-by-design apps.",
+	bio: "Independent software engineer. I enjoy building things from the ground up, from programming languages and backend systems to tools and apps",
 	social: [
 		{ label: "GitHub", href: "https://github.com/nynrathod" },
 		{ label: "LinkedIn", href: "https://linkedin.com/in/nynrathod" },
 	],
-	about: "I work independently, mostly on things close to the system: a programming language, the platform around it, and zero-knowledge tools. I like software that is small, fast and clear about what it does.",
+	about: `I'm curious about how things work, and I enjoy understanding problems deeply before trying to solve them. Most of my time goes into building software: programming languages, backend systems, developer tools, and private-by-design apps.
+
+I like simple solutions, clear thinking, and having ownership of what I build. I prefer doing a few things well over constantly chasing the next thing. Good software doesn't need unnecessary complexity, and good work doesn't need a culture of constant urgency.
+
+I believe work is an important part of life, but it shouldn't be all of life. I'd rather stay curious, build useful things, keep learning, and have the freedom to enjoy the process along the way.`,
 
 	projects: [
 		{
 			name: "Uoozer Vault",
 			description:
-				"Zero-knowledge file and notes storage with end-to-end encryption.",
+				"A private cloud drive for files and notes. Your content is encrypted in your browser before upload, so the server cannot read it. You can organize files, preview documents, write notes, and share files.",
 			links: [
 				{
 					label: "Live",
@@ -82,7 +86,12 @@ export const profile: Profile = {
 				{
 					label: "GitHub",
 					href: "https://github.com/nynrathod/uoozer-vault-workspace",
-					ariaLabel: "Uoozer on GitHub",
+					ariaLabel: "Uoozer project on GitHub",
+				},
+				{
+					label: "Backend",
+					href: "https://github.com/nynrathod/uoozer-vault-backend",
+					ariaLabel: "Uoozer backend on GitHub",
 				},
 			],
 			icon: {
@@ -93,7 +102,7 @@ export const profile: Profile = {
 				{
 					name: "Files",
 					description:
-						"Private, encrypted file storage with resumable uploads.",
+						"Store, organize, preview, and share files. Files are encrypted in your browser before they are uploaded.",
 					links: [
 						{
 							label: "Live",
@@ -109,7 +118,8 @@ export const profile: Profile = {
 				},
 				{
 					name: "Notes",
-					description: "A simple, private note-taking app.",
+					description:
+						"A clean, minimal editor for writing and syncing notes. Notes are encrypted on your device before they reach the server.",
 					links: [
 						{
 							label: "Live",
@@ -127,7 +137,8 @@ export const profile: Profile = {
 		},
 		{
 			name: "DooCloud",
-			description: "Write a spec → production backend.",
+			description:
+				"Turn a data model into a working backend. DooCloud generates APIs and authentication, previews database changes for approval, and deploys the code to your own repository.",
 			links: [
 				{
 					label: "Live",
@@ -137,17 +148,18 @@ export const profile: Profile = {
 			],
 			icon: {
 				src: "doocloud-logo.png",
-				alt: "Doocloud icon",
+				alt: "DooCloud icon",
 			},
 		},
 		{
 			name: "Inference Guard",
-			description: "Multi-tenant gateway for LLM inference.",
+			description:
+				"A gateway between applications and AI models. It manages access and usage by customer, controls traffic when models are busy, and tracks requests and token usage.",
 			links: [
 				{
 					label: "Live",
 					href: "https://ai-infra-inference-guard-ui.vercel.app/",
-					ariaLabel: "Inference Guard on GitHub",
+					ariaLabel: "Inference Guard live demo",
 				},
 				{
 					label: "GitHub",
@@ -159,7 +171,7 @@ export const profile: Profile = {
 		{
 			name: "DooLang",
 			description:
-				"A compiled programming language written in Rust on LLVM.",
+				"A compiled programming language for building backend APIs with less boilerplate. It includes data validation, authentication, and standard API operations, then compiles to native code.",
 			links: [
 				{
 					label: "GitHub",
@@ -170,7 +182,8 @@ export const profile: Profile = {
 		},
 		{
 			name: "Doo Agent",
-			description: "An AI agent for Doo, running on Cloudflare's edge.",
+			description:
+				"An AI assistant for the Doo programming language. Ask about its syntax and features; it searches the official documentation and answers with code examples.",
 			links: [
 				{
 					label: "Live",
@@ -185,10 +198,12 @@ export const profile: Profile = {
 			],
 		},
 	],
+
 	more: [
 		{
 			name: "MailStream",
-			description: "Distributed email delivery with NestJS and RabbitMQ.",
+			description:
+				"A queue-based email delivery system built for reliable, high-volume sending. It processes emails in the background and handles retries, rate limits, and failed deliveries.",
 			links: [
 				{
 					label: "GitHub",
@@ -199,7 +214,8 @@ export const profile: Profile = {
 		},
 		{
 			name: "CatalogStream",
-			description: "Product import pipeline in Go and Kafka.",
+			description:
+				"A product catalogue import pipeline built with Go and Kafka.",
 			links: [
 				{
 					label: "GitHub",
@@ -210,7 +226,8 @@ export const profile: Profile = {
 		},
 		{
 			name: "React Quick Starter",
-			description: "CLI to scaffold React and Vite projects.",
+			description:
+				"A command-line tool that sets up a React app with Vite. Choose TypeScript and Tailwind CSS during setup, and start with a ready-to-run project.",
 			links: [
 				{
 					label: "GitHub",

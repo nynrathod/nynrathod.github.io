@@ -1,37 +1,44 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import MoreItem from '../components/MoreItem.astro';
-import ProjectArticle from '../components/ProjectArticle.astro';
-import SectionLabel from '../components/SectionLabel.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import { profile } from '../data/profile';
+import BaseLayout from "../components/BaseLayout.astro";
+import MoreItem from "../components/MoreItem.astro";
+import ProjectArticle from "../components/ProjectArticle.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { profile } from "../data/profile";
 ---
 
 <BaseLayout>
-  <!--
+	<!--
     Source geometry: 680px text column + 24px side padding. With border-box
     (Tailwind's default) that is a 728px box, so the text column stays exactly
     680px wide like the original.
   -->
-  <main class="mx-auto flex max-w-[728px] flex-col gap-14 px-6 py-20">
-    <SiteHeader />
+	<main class="mx-auto flex max-w-[728px] flex-col gap-14 px-6 py-20">
+		<SiteHeader />
 
-    <section class="flex flex-col gap-4" aria-labelledby="about-label" data-reveal>
-      <SectionLabel text="About" id="about-label" />
-      <p>{profile.about}</p>
-    </section>
+		<section
+			class="flex flex-col gap-4"
+			aria-labelledby="about-label"
+			data-reveal>
+			<SectionLabel text="About" id="about-label" />
+			<p class="whitespace-pre-line">{profile.about}</p>
+		</section>
 
-    <section class="flex flex-col gap-8" aria-labelledby="projects-label">
-      <SectionLabel text="Projects" reveal />
-      {(profile.projects ?? []).map((project) => <ProjectArticle project={project} />)}
-    </section>
+		<section class="flex flex-col gap-8" aria-labelledby="projects-label">
+			<SectionLabel text="Projects" reveal />
+			{(profile.projects ?? []).map((project) => (
+				<ProjectArticle project={project} />
+			))}
+		</section>
 
-    <section class="flex flex-col gap-4" aria-labelledby="more-label">
-      <SectionLabel text="More" reveal />
-      {(profile.more ?? []).map((item) => <MoreItem item={item} />)}
-    </section>
+		<section class="flex flex-col gap-4" aria-labelledby="more-label">
+			<SectionLabel text="More" reveal />
+			{(profile.more ?? []).map((item) => (
+				<MoreItem item={item} />
+			))}
+		</section>
 
-    <SiteFooter />
-  </main>
+		<SiteFooter />
+	</main>
 </BaseLayout>
